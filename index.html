@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заметки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Заметки</h1>
+      <span id="count" class="count"></span>
+    </div>
+    <input id="search" type="search" placeholder="Поиск по заметкам  ( / )" aria-label="Поиск" autocomplete="off">
+    <button id="newBtn" class="primary">Новая заметка</button>
+  </header>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <dialog id="editor" data-c="default" aria-labelledby="dlgTitle">
+    <form id="form" method="dialog" novalidate>
+      <h2 id="dlgTitle" class="sr">Заметка</h2>
+      <input id="title" class="f-title" placeholder="Заголовок" maxlength="100" autocomplete="off">
+      <textarea id="text" class="f-text" placeholder="Текст заметки…" rows="9"></textarea>
+
+      <div class="tools">
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Цвет заметки"></div>
+        <label class="pin"><input type="checkbox" id="pinned"> Закрепить</label>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+
+      <div class="btns">
+        <button type="button" id="delBtn" class="danger">Удалить</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancelBtn">Отмена</button>
+        <button type="submit" class="primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
